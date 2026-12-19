@@ -1,0 +1,80 @@
+/*
+ * Design tokens: three layers (spec 7.2).
+ *   1. Primitive palette  - raw values. Only this file may contain HEX codes.
+ *   2. Semantic tokens    - what a value MEANS (background, text, accent...). Components use these.
+ *   3. Component usage    - Tailwind utilities built from the semantic layer (see globals.css).
+ *
+ * Dark-only for the MVP. To add a light theme later, define a second set of semantic values
+ * (for example under `[data-theme="light"]`); no component needs to change.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- 1. Primitive palette ------------------------------------------------ */
+  --palette-black: #000000;
+  --palette-midnight-950: #07090b;
+  --palette-midnight-925: #0c1316;
+  --palette-midnight-900: #0d1114;
+  --palette-midnight-850: #12181c;
+  --palette-midnight-800: #182027;
+  --palette-midnight-750: #1e272d;
+  --palette-midnight-700: #2b363d;
+  --palette-slate-500: #5c6d75;
+  --palette-slate-400: #7b8889;
+  --palette-slate-300: #a3b0b0;
+  --palette-slate-100: #ecf1f0;
+  --palette-emerald-300: #34d399;
+  --palette-emerald-500: #10b981;
+  --palette-emerald-600: #059669;
+  --palette-emerald-950-ink: #04130d;
+  --palette-teal-300: #5eead4;
+  --palette-amber-400: #f5b841;
+  --palette-red-400: #f87171;
+
+  /* ---- 2. Semantic tokens -------------------------------------------------- */
+  --bg: var(--palette-midnight-950);
+  --bg-lift: var(--palette-midnight-925);
+  --surface-1: var(--palette-midnight-900);
+  --surface-2: var(--palette-midnight-850);
+  --surface-3: var(--palette-midnight-800);
+  --band-surface: color-mix(in srgb, var(--surface-1) 55%, transparent);
+
+  --border-subtle: var(--palette-midnight-750);
+  --border-strong: var(--palette-midnight-700);
+  --border-input: var(--palette-slate-500);
+
+  --text-primary: var(--palette-slate-100);
+  --text-secondary: var(--palette-slate-300);
+  --text-muted: var(--palette-slate-400);
+
+  --accent: var(--palette-emerald-500);
+  --accent-hover: var(--palette-emerald-300);
+  --accent-deep: var(--palette-emerald-600);
+  --accent-subtle: color-mix(in srgb, var(--palette-emerald-500) 10%, transparent);
+  --accent-glow: color-mix(in srgb, var(--palette-emerald-500) 6%, transparent);
+  --aurora-emerald: color-mix(in srgb, var(--palette-emerald-500) 9%, transparent);
+  --aurora-teal: color-mix(in srgb, var(--palette-teal-300) 7%, transparent);
+  --aurora-deep: color-mix(in srgb, var(--palette-emerald-600) 12%, transparent);
+  --vignette: color-mix(in srgb, var(--palette-black) 35%, transparent);
+  --horizon-accent: color-mix(in srgb, var(--palette-emerald-500) 40%, transparent);
+  --spotlight-emerald: color-mix(in srgb, var(--palette-emerald-500) 8%, transparent);
+  --footer-glow: color-mix(in srgb, var(--palette-emerald-600) 8%, var(--surface-1));
+  --on-accent: var(--palette-emerald-950-ink);
+
+  --highlight: var(--palette-teal-300);
+  --warning: var(--palette-amber-400);
+  --danger: var(--palette-red-400);
+
+  --nav-surface: color-mix(in srgb, var(--palette-midnight-950) 72%, transparent);
+
+  /* Motion tokens (spec 7.5) */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout tokens */
+  --header-height: 4.25rem;
+  --section-y: clamp(4rem, 8vw, 8rem);
+}

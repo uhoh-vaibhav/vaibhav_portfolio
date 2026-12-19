@@ -1,0 +1,17 @@
+## Multi-Service Architecture
+
+<ArchitectureFigure
+  title="CareerOS service topology"
+  caption="Synchronized Next.js frontend, Express/Prisma API gateway, PostgreSQL/Redis stores, and FastAPI AI microservice."
+>
+  {`Next.js Web Client  ──HTTP/JWT──▶  Express API Gateway (Prisma + Zod + RBAC)
+                                           │                    │
+                                     PostgreSQL + Redis     FastAPI AI Service
+                                                                │
+                                                  LLM / Vector Adapter Factory
+                                                (mock | OpenAI | Gemini / Chroma)`}
+</ArchitectureFigure>
+
+## Scope & Current Milestone
+
+Core backend workflows (authentication, RBAC, Prisma relational schema, resume PDF ingestion, ATS heuristic scoring, skill-gap roadmaps, study notes, context-aware mentoring, and voice mock-interview scoring) and the containerized CI/CD pipelines are implemented. Additional multi-role recruiter, faculty, placement officer, and admin dashboards documented in the project roadmap remain scheduled future work, so the project is labeled **In progress**.

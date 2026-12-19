@@ -1,0 +1,22 @@
+## Pay-Cycle Calculation Flow
+
+<ArchitectureFigure
+  title="MiRAGE Money client-first architecture"
+  caption="Deterministic pure TypeScript financial state synced to local browser storage and packaged via PWA and Capacitor Android."
+>
+  {`Pay-Cycle Onboarding (income + payday)
+        │
+        ▼
+  User Envelopes (Fixed | Variable | Protected Savings Goals)
+        │
+        ▼
+  Pure Finance Engine (finance.ts + finance.test.ts)
+   └─► Safe-to-Spend | Remaining Days | Daily Budget Allowance
+        │
+        ├──▶ Browser LocalStorage (PWA Web)
+        └──▶ Capacitor Android Build (com.mirage.money)`}
+</ArchitectureFigure>
+
+## Honest Scope (Through v0.3)
+
+Implemented features cover first-cycle setup, fixed/variable/goal envelopes, transaction history, safe-to-spend calculations, delete protection, PWA manifest, and Capacitor Android packaging. Planned milestones (encrypted export/import, receipt OCR, spending-pace alerts, and optional sync) are tracked separately, keeping the current release honestly labeled **In progress**.

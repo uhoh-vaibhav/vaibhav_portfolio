@@ -1,0 +1,25 @@
+## Leakage-Free Training & Serving Pipeline
+
+<ArchitectureFigure
+  title="Talent Risk & Promotion dual pipeline"
+  caption="Strict dataset separation, SHA-256 provenance verification, training-split preprocessing, explainability, and governance checks before FastAPI serving."
+>
+  {`IBM Attrition (1,470 rows) + HR Promotion (54,808 rows)
+        │  (independent schemas — zero synthetic cross-dataset merging)
+        ▼
+  SHA-256 Data Manifest + Null/Schema Validation
+        │
+        ▼
+  Stratified 80/20 Split ──▶ Train-Only Imputers & Domain Feature Pipeline
+        │
+        ▼
+  5-Fold CV ModelComparer (LR vs RF vs XGBoost) + PR/F1 Threshold Tuning
+        │
+        ▼
+  SHAP Attribution + EEOC Four-Fifths Fairness Audit ──▶ FastAPI 12-Endpoint Server`}
+</ArchitectureFigure>
+
+## Engineering Guardrails
+
+- **No cross-dataset fabrication:** Employee attrition and promotion records remain separated rather than joined artificially on mismatched fields.
+- **Reproducible verification:** Local and CI validation runs 29 pytest checks covering data validation, pipeline leakage isolation, fairness thresholds, and prediction API schemas.
